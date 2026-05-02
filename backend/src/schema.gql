@@ -1,0 +1,39 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Character {
+  description: String!
+  gender: CharacterGender!
+  id: ID!
+  image: String!
+  name: String!
+  status: CharacterStatus!
+}
+
+input CharacterFilterInput {
+  gender: CharacterGender
+
+  """Free-text search on name and description"""
+  search: String
+  status: CharacterStatus
+}
+
+"""Gender of the character"""
+enum CharacterGender {
+  FEMALE
+  MALE
+  UNKNOWN
+}
+
+"""Life status of the character"""
+enum CharacterStatus {
+  ALIVE
+  DEAD
+  UNKNOWN
+}
+
+type Query {
+  character(id: Int!): Character
+  characters(filter: CharacterFilterInput): [Character!]!
+}
